@@ -1,0 +1,45 @@
+.paginacao {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid #dee2e6;
+  border-top: 0;
+  background-color: #f1f3f5;
+
+  button {
+    min-width: 2rem;
+    padding: 0.1875rem 0.1875rem;
+    border: 0;
+    background-color: transparent;
+    color: #495057;
+    cursor: pointer;
+
+    &.atual {
+      background-color: #0d6efd;
+      color: #fff;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.tabela {
+  th {
+    text-align: center;
+  }
+
+  input,
+  select {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #adb5bd;
+    background-color: #fff;
+    font: inherit;
+  }
+}

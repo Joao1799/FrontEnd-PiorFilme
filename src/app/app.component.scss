@@ -21,13 +21,14 @@
   flex-direction: column;
   flex-shrink: 0;
   gap: 0.5rem;
-  width: 200px;
+  width: 12.5rem;
   padding: 1rem;
   background-color: #f8f9fa;
 
   a {
     color: #5c636a;
     text-decoration: none;
+    font-weight: 500;
 
     &:hover,
     &.ativo {

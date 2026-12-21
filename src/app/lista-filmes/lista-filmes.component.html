@@ -1,1 +1,47 @@
-<p>lista-filmes works!</p>
+<section class="painel">
+    <h2>List movies</h2>
+
+    <p *ngIf="erro" class="mensagem-erro" role="alert">Erro ao carregar os filmes.</p>
+
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">
+                    Year
+                    <input type="number" maxlength="4" placeholder="Filter by year" [formControl]="ano"
+                        (change)="carregarPagina(0)" >
+                </th>
+                <th scope="col">Title</th>
+                <th scope="col"> Winner?
+                    <select [formControl]="vencedor"  (change)="carregarPagina(0)">
+                        <option value="">Yes/No</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let filme of filmes">
+                <td>{{ filme.id }}</td>
+                <td>{{ filme.year }}</td>
+                <td>{{ filme.title }}</td>
+                <td>{{ filme.winner ? 'Yes' : 'No' }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <nav *ngIf="totalPaginas > 0" class="paginacao">
+        <button [disabled]="paginaAtual === 0" (click)="carregarPagina(0)">«</button>
+        <button [disabled]="paginaAtual === 0" (click)="carregarPagina(paginaAtual - 1)">‹</button>
+
+        <button *ngFor="let pagina of paginasVisiveis" [class.atual]="pagina === paginaAtual"
+            (click)="carregarPagina(pagina)">
+            {{ pagina + 1 }}
+        </button>
+
+        <button [disabled]="paginaAtual === totalPaginas - 1" (click)="carregarPagina(paginaAtual + 1)">›</button>
+        <button [disabled]="paginaAtual === totalPaginas - 1" (click)="carregarPagina(totalPaginas - 1)">»</button>
+    </nav>
+    <p *ngIf="semResultado" class="mensagem-erro" role="alert">Resultados não encontrados.</p>
+</section>
