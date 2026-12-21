@@ -1,1 +1,20 @@
-<p>estudios-vitorias works!</p>
+<section class="painel">
+  <h2>Top 3 studios with winners</h2>
+
+  <p *ngIf="erro" class="mensagem-erro" role="alert">Erro ao carregar os estúdios.</p>
+
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Win Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let estudio of estudios">
+        <td>{{ estudio.name }}</td>
+        <td>{{ estudio.winCount }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

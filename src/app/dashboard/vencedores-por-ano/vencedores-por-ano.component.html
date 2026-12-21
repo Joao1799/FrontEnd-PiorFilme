@@ -1,1 +1,32 @@
-<p>vencedores-por-ano works!</p>
+<section class="painel">
+  <h2>List movie winners by year</h2>
+
+  <div class="busca">
+    <input type="number" placeholder="Search by year" [formControl]="ano" (keyup.enter)="buscar()">
+    <button type="button" [disabled]="ano.invalid || buscando" (click)="buscar()">
+        Search
+    </button>
+  </div>
+
+  <p *ngIf="erro" class="mensagem-erro" role="alert">Erro ao carregar os vencedores.</p>
+
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Year</th>
+        <th scope="col">Title</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let filme of vencedores">
+        <td>{{ filme.id }}</td>
+        <td>{{ filme.year }}</td>
+        <td>{{ filme.title }}</td>
+      </tr>
+      <tr *ngIf="semResultado">
+        <td colspan="3">Nenhum vencedor encontrado.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

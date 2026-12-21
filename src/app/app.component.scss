@@ -1,0 +1,59 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.cabecalho {
+  padding: 1rem 1.5rem;
+  background-color: #343a40;
+  color: #fff;
+  font-size: 1.125rem;
+}
+
+.corpo {
+  display: flex;
+  flex: 1;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  width: 200px;
+  padding: 1rem;
+  background-color: #f8f9fa;
+
+  a {
+    color: #5c636a;
+    text-decoration: none;
+
+    &:hover,
+    &.ativo {
+      color: #0d6efd;
+    }
+  }
+}
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .corpo {
+    flex-direction: column;
+  }
+
+  .menu {
+    flex-direction: row;
+    gap: 1.5rem;
+    width: auto;
+  }
+
+  .conteudo {
+    padding: 1rem;
+  }
+}

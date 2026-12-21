@@ -1,1 +1,20 @@
-<p>varios-vencedores works!</p>
+<section class="painel">
+  <h2>List years with multiple winners</h2>
+
+  <p *ngIf="erro" class="mensagem-erro" role="alert">Erro ao carregar os anos.</p>
+
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col">Win Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ano of anos">
+        <td>{{ ano.year }}</td>
+        <td>{{ ano.winnerCount }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

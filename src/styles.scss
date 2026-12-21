@@ -1,1 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
+*{
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fff;
+  color: #212529;
+  font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif;
+  font-size: 0.875rem;
+}
+
+.painel {
+  height: 100%;
+  padding: 1rem;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
+}
+
+.tabela {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dee2e6;
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+
+  th {
+    background-color: #f1f3f5;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+  }
+}
+
+.mensagem-erro {
+  color: #b02a37;
+}

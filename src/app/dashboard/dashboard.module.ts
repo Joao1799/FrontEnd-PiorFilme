@@ -5,7 +5,7 @@ import { VariosVencedoresComponent } from './varios-vencedores/varios-vencedores
 import { EstudiosVitoriasComponent } from './estudios-vitorias/estudios-vitorias.component';
 import { IntervaloProdutoresComponent } from './intervalo-produtores/intervalo-produtores.component';
 import { VencedoresPorAnoComponent } from './vencedores-por-ano/vencedores-por-ano.component';
-
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -17,7 +17,8 @@ import { VencedoresPorAnoComponent } from './vencedores-por-ano/vencedores-por-a
     VencedoresPorAnoComponent
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    ReactiveFormsModule
   ]
 })
 export class DashboardModule { }
