@@ -1,27 +1,42 @@
-# FrontEnd
+# Outsera desafio Pior Filme Front-end
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.13.
+Aplicação em Angular que mostra os indicados e vencedores do Golden Raspberry Awards (categoria Pior Filme), com os dados da API `https://challenge.outsera.tech/api/movies`.
 
-## Development server
+## Telas
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Dashboard**: anos com mais de um vencedor, os três estúdios com mais vitórias, produtores com maior e menor intervalo entre vitórias e busca de vencedores por ano
 
-## Code scaffolding
+- **List**: lista de filmes com paginação e filtros por ano e vencedor
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Requisitos
 
-## Build
+- Node.js 16.10 ou superior (desenvolvido com a versão 22)
+- Google Chrome, usado para rodar os testes
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Como executar
 
-## Running unit tests
+```
+npm install
+npm start
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Acesse `http://localhost:4200`.
 
-## Running end-to-end tests
+## Como rodar os testes unitários
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```
+npm test
+```
 
-## Further help
+Se não tiver o Chrome pode usar o Edge. Antes dos testes, copie e cole no terminal e execute:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```
+$env:CHROME_BIN = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+```
+
+## Estrutura
+
+- `src/app/dashboard`: tela do dashboard, com um componente para cada painel
+- `src/app/lista-filmes`: tela da lista de filmes
+- `src/app/filmes`: modelos e serviço que consulta a API
+- `src/environments`: URL da API
