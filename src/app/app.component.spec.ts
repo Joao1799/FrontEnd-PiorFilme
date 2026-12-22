@@ -1,35 +1,65 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
+import { of } from 'rxjs';
+
+import { rotas } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { DashboardModule } from './dashboard/dashboard.module';
+import { FilmesService } from './filmes/filmes.service';
+import { ListaFilmesModule } from './lista-filmes/lista-filmes.module';
 
 describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule
-      ],
-      declarations: [
-        AppComponent
-      ],
-    }).compileComponents();
-  });
+  let fixture: ComponentFixture<AppComponent>;
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+  beforeEach(() => {
+    const servicoFalso = {
+      listarFilmes: () => of({ content: [], number: 0, totalPages: 0 }),
+      buscarAnosComVariosVencedores: () => of([]),
+      buscarEstudiosComVitorias: () => of([]),
+      buscarIntervalosProdutores: () => of({ min: [], max: [] })
+    };
 
-  it(`should have as title 'front-end'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('front-end');
-  });
+    TestBed.configureTestingModule({
+      imports: [RouterTestingModule.withRoutes(rotas), DashboardModule, ListaFilmesModule],
+      declarations: [AppComponent],
+      providers: [{ provide: FilmesService, useValue: servicoFalso }]
+    });
 
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('front-end app is running!');
+  });
+
+  it('abre a aplicação e mostra o título e os dois links do menu', () => {
+    const links = fixture.nativeElement.querySelectorAll('nav a');
+
+    expect(fixture.nativeElement.querySelector('header').textContent).toContain('Frontend Angular Test');
+    expect(links.length).toBe(2);
+    expect(links[0].textContent).toContain('Dashboard');
+    expect(links[1].textContent).toContain('List');
+  });
+
+  it('clica em Dashboard no menu e mostra a tela do dashboard', async () => {
+    fixture.nativeElement.querySelectorAll('nav a')[0].click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('main').textContent).toContain('Top 3 studios with winners');
+  });
+
+  it('clica em List no menu e mostra a tela da lista', async () => {
+    fixture.nativeElement.querySelectorAll('nav a')[1].click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('main').textContent).toContain('List movies');
+  });
+
+  it('acessa um endereço que não existe e vai para o dashboard', async () => {
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/endereco-que-nao-existe');
+
+    expect(router.url).toBe('/dashboard');
   });
 });
